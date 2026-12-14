@@ -50,7 +50,7 @@
 
         <style>
             .masthead-dark {
-                padding: 72px 1.25rem 1rem 1.25rem;
+                padding: 72px 1.25rem 4.75rem 1.25rem;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
@@ -91,9 +91,273 @@
                 margin-top: 0.5rem;
             }
 
+            .footer-dark {
+                padding-bottom: 6.25rem;
+            }
+
+            /* Floating NLE Timeline Scrubber */
+            .nle-timeline-dock {
+                position: fixed;
+                left: 50%;
+                bottom: calc(14px + env(safe-area-inset-bottom));
+                transform: translateX(-50%);
+                width: min(700px, calc(100vw - 24px));
+                background: rgba(15, 15, 16, 0.88);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.11);
+                border-radius: 12px;
+                box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                padding: 0.45rem 0.65rem;
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+                z-index: 1040;
+                user-select: none;
+                -webkit-user-select: none;
+                transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), left 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding 0.2s ease;
+            }
+
+            .nle-timeline-dock.collapsed {
+                left: auto;
+                right: 16px;
+                transform: none;
+                width: auto;
+                padding: 0.42rem 0.65rem;
+                gap: 0.5rem;
+            }
+
+            .nle-timeline-dock.collapsed .nle-track-area,
+            .nle-timeline-dock.collapsed .nle-fps-row {
+                display: none;
+            }
+
+            .nle-timecode-col {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                min-width: 92px;
+                padding-right: 0.55rem;
+                border-right: 1px solid rgba(255, 255, 255, 0.08);
+                flex-shrink: 0;
+            }
+
+            .nle-timeline-dock.collapsed .nle-timecode-col {
+                min-width: 0;
+                padding-right: 0.35rem;
+            }
+
+            .nle-timecode-val {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-size: 0.78rem;
+                font-weight: 700;
+                letter-spacing: 0.4px;
+                color: #38bdf8;
+                line-height: 1.2;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .nle-fps-row {
+                display: flex;
+                align-items: center;
+                gap: 0.32rem;
+                margin-top: 2px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-size: 0.58rem;
+                letter-spacing: 0.6px;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+            }
+
+            .nle-rec-dot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: #4ade80;
+                transition: background-color 0.15s ease, box-shadow 0.15s ease;
+            }
+
+            .nle-timeline-dock.scrubbing .nle-rec-dot {
+                background: #f43f5e;
+                box-shadow: 0 0 8px #f43f5e;
+            }
+
+            .nle-track-area {
+                position: relative;
+                flex: 1;
+                min-width: 0;
+                padding-top: 13px;
+                cursor: ew-resize;
+                touch-action: none;
+            }
+
+            .nle-ruler {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                pointer-events: none;
+                background-image: repeating-linear-gradient(
+                    to right,
+                    rgba(255, 255, 255, 0.14) 0 1px,
+                    transparent 1px 16px
+                );
+                background-size: 100% 4px;
+                background-position: bottom;
+                background-repeat: no-repeat;
+            }
+
+            .nle-ruler-mark {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-size: 0.54rem;
+                color: rgba(255, 255, 255, 0.35);
+                line-height: 1;
+                padding-bottom: 3px;
+            }
+
+            .nle-clips-row {
+                position: relative;
+                display: flex;
+                align-items: stretch;
+                gap: 3px;
+                height: 24px;
+                background: rgba(255, 255, 255, 0.03);
+                border-radius: 5px;
+                padding: 2px;
+            }
+
+            .nle-clip {
+                position: relative;
+                flex: 1;
+                min-width: 0;
+                border: none;
+                border-radius: 3px;
+                background: rgba(255, 255, 255, 0.055);
+                border-top: 2px solid var(--clip-color, #5b8def);
+                color: rgba(255, 255, 255, 0.62);
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-size: 0.6rem;
+                font-weight: 600;
+                letter-spacing: 0.4px;
+                padding: 0 5px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 4px;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                cursor: pointer;
+                transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+            }
+
+            .nle-clip:hover {
+                background: rgba(255, 255, 255, 0.11);
+                color: #ffffff;
+            }
+
+            .nle-clip.active {
+                background: color-mix(in srgb, var(--clip-color, #5b8def) 22%, rgba(20, 20, 22, 0.9));
+                color: #ffffff;
+                box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--clip-color, #5b8def) 45%, transparent);
+            }
+
+            .nle-clip-idx {
+                opacity: 0.48;
+                font-size: 0.55rem;
+            }
+
+            .nle-playhead {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0%;
+                width: 2px;
+                background: #38bdf8;
+                box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+                pointer-events: none;
+                z-index: 10;
+                transform: translateX(-50%);
+                will-change: left;
+            }
+
+            .nle-playhead::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 10px;
+                height: 8px;
+                background: #38bdf8;
+                clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+            }
+
+            .nle-timeline-dock.scrubbing .nle-playhead,
+            .nle-timeline-dock.scrubbing .nle-playhead::before {
+                background: #f43f5e;
+            }
+
+            .nle-timeline-dock.scrubbing .nle-playhead {
+                box-shadow: 0 0 12px rgba(244, 63, 94, 0.85);
+            }
+
+            .nle-scrub-tooltip {
+                position: absolute;
+                bottom: calc(100% + 10px);
+                left: 0%;
+                transform: translateX(-50%) translateY(4px);
+                background: rgba(12, 12, 14, 0.94);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: #ffffff;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-size: 0.66rem;
+                font-weight: 600;
+                padding: 0.22rem 0.55rem;
+                border-radius: 6px;
+                white-space: nowrap;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease, transform 0.15s ease;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+                z-index: 20;
+            }
+
+            .nle-timeline-dock.scrubbing .nle-scrub-tooltip,
+            .nle-track-area:hover .nle-scrub-tooltip {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .nle-toggle-btn {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                color: var(--text-secondary);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.7rem;
+                cursor: pointer;
+                flex-shrink: 0;
+                transition: background-color 0.18s ease, color 0.18s ease;
+            }
+
+            .nle-toggle-btn:hover {
+                background: rgba(255, 255, 255, 0.12);
+                color: #ffffff;
+            }
+
             @media (max-width: 576px) {
                 .masthead-dark {
                     padding-top: 68px;
+                    padding-bottom: 4.5rem;
                 }
                 .masthead-title {
                     font-size: 2.15rem !important;
@@ -110,6 +374,28 @@
                 }
                 .scroll-indicator {
                     margin-top: 0.25rem;
+                }
+                .nle-timeline-dock {
+                    width: calc(100vw - 16px);
+                    bottom: calc(10px + env(safe-area-inset-bottom));
+                    padding: 0.38rem 0.5rem;
+                    gap: 0.45rem;
+                }
+                .nle-timecode-col {
+                    min-width: 68px;
+                    padding-right: 0.4rem;
+                }
+                .nle-timecode-val {
+                    font-size: 0.68rem;
+                }
+                .nle-clip-idx,
+                .nle-ruler-mark:nth-child(even) {
+                    display: none;
+                }
+                .nle-clip {
+                    font-size: 0.54rem;
+                    padding: 0 3px;
+                    justify-content: center;
                 }
             }
         </style>
@@ -292,6 +578,320 @@
 
         </div>
 
+        <aside class="nle-timeline-dock" id="nle-timeline-dock" aria-label="Portfolio timeline scrubber">
+            <div class="nle-timecode-col" id="nle-timecode-trigger" title="Timeline Timecode (24 fps)">
+                <span class="nle-timecode-val" id="nle-timecode">00:00:00:00</span>
+                <span class="nle-fps-row">
+                    <span class="nle-rec-dot" aria-hidden="true"></span>
+                    <span id="nle-status-label">24 FPS • SEQ 01</span>
+                </span>
+            </div>
+
+            <div class="nle-track-area" id="nle-track-area" role="slider" tabindex="0" aria-label="Scrub portfolio timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="nle-scrub-tooltip" id="nle-scrub-tooltip">00:00:00:00 • INTRO</div>
+                <div class="nle-ruler" aria-hidden="true">
+                    <span class="nle-ruler-mark">:00</span>
+                    <span class="nle-ruler-mark">:15</span>
+                    <span class="nle-ruler-mark">:30</span>
+                    <span class="nle-ruler-mark">:45</span>
+                    <span class="nle-ruler-mark">1:00</span>
+                </div>
+                <div class="nle-clips-row" id="nle-clips-row">
+                    <button type="button" class="nle-clip active" data-target="page-top" style="--clip-color: #5b8def;">
+                        <span class="nle-clip-idx">01</span><span>INTRO</span>
+                    </button>
+                    <button type="button" class="nle-clip" data-target="about" style="--clip-color: #2dd4bf;">
+                        <span class="nle-clip-idx">02</span><span>ABOUT</span>
+                    </button>
+                    <button type="button" class="nle-clip" data-target="portfolio" style="--clip-color: #a78bfa;">
+                        <span class="nle-clip-idx">03</span><span>WORK</span>
+                    </button>
+                    <button type="button" class="nle-clip" data-target="services" style="--clip-color: #f59e0b;">
+                        <span class="nle-clip-idx">04</span><span>SKILLS</span>
+                    </button>
+                    <button type="button" class="nle-clip" data-target="contact" style="--clip-color: #f43f5e;">
+                        <span class="nle-clip-idx">05</span><span>CONTACT</span>
+                    </button>
+                </div>
+                <div class="nle-playhead" id="nle-playhead" aria-hidden="true"></div>
+            </div>
+
+            <button type="button" class="nle-toggle-btn" id="nle-toggle-btn" aria-label="Collapse timeline" aria-expanded="true" title="Collapse / Expand Timeline">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </aside>
+
         <script src="js/scripts.js" defer></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const dock = document.getElementById('nle-timeline-dock');
+                const trackArea = document.getElementById('nle-track-area');
+                const clips = Array.from(document.querySelectorAll('.nle-clip'));
+                const playhead = document.getElementById('nle-playhead');
+                const timecodeEl = document.getElementById('nle-timecode');
+                const statusLabel = document.getElementById('nle-status-label');
+                const tooltipEl = document.getElementById('nle-scrub-tooltip');
+                const toggleBtn = document.getElementById('nle-toggle-btn');
+                const timecodeTrigger = document.getElementById('nle-timecode-trigger');
+
+                if (!dock || !trackArea || !playhead || !timecodeEl || clips.length === 0) return;
+
+                const TOTAL_FRAMES = 60 * 24; // 1-minute sequence @ 24fps
+                const NAV_OFFSET = 64;
+                let segments = [];
+                let isScrubbing = false;
+                let dragStartX = 0;
+                let didDrag = false;
+                let pressedClip = null;
+                let scrollRaf = null;
+
+                const formatSMPTE = (frac) => {
+                    const clamped = Math.min(1, Math.max(0, frac));
+                    const total = Math.round(clamped * TOTAL_FRAMES);
+                    const mins = Math.floor(total / (60 * 24));
+                    const secs = Math.floor((total % (60 * 24)) / 24);
+                    const frames = total % 24;
+                    return `00:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+                };
+
+                const computeSegments = () => {
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    const rawStarts = clips.map((clip, i) => {
+                        if (i === 0) return 0;
+                        const id = clip.getAttribute('data-target');
+                        const el = document.getElementById(id);
+                        if (!el) return (i / clips.length) * maxScroll;
+                        return Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET, maxScroll));
+                    });
+
+                    // Ensure strictly non-decreasing starts
+                    for (let i = 1; i < rawStarts.length; i++) {
+                        if (rawStarts[i] < rawStarts[i - 1]) rawStarts[i] = rawStarts[i - 1];
+                    }
+
+                    // Compute visual widths with a readable minimum floor (15%)
+                    const rawSpans = rawStarts.map((s, i) => {
+                        const end = i < rawStarts.length - 1 ? rawStarts[i + 1] : maxScroll;
+                        return Math.max(1, end - s);
+                    });
+                    const totalSpan = rawSpans.reduce((a, b) => a + b, 0);
+                    const minWeight = 0.15;
+                    const weights = rawSpans.map(sp => Math.max(minWeight, sp / totalSpan));
+                    const weightSum = weights.reduce((a, b) => a + b, 0);
+
+                    let cursor = 0;
+                    segments = clips.map((clip, i) => {
+                        const w = weights[i] / weightSum;
+                        const startY = i === 0 ? 0 : Math.ceil(rawStarts[i]);
+                        const endY = i < rawStarts.length - 1 ? Math.ceil(rawStarts[i + 1]) : maxScroll;
+                        const label = clip.querySelector('span:last-child')?.textContent || '';
+                        const seg = {
+                            clip,
+                            label,
+                            startY,
+                            endY: Math.max(startY + 1, endY),
+                            startFrac: cursor,
+                            endFrac: cursor + w
+                        };
+                        clip.style.flex = `${(w * 100).toFixed(3)} 0 0%`;
+                        cursor += w;
+                        return seg;
+                    });
+                    if (segments.length > 0) {
+                        segments[segments.length - 1].endFrac = 1;
+                    }
+                };
+
+                const scrollYToFrac = (y) => {
+                    if (!segments.length) return 0;
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    if (y <= 0) return 0;
+                    if (y >= maxScroll - 1) return 1;
+                    for (let i = 0; i < segments.length; i++) {
+                        const seg = segments[i];
+                        const isLast = i === segments.length - 1;
+                        if (y < seg.endY || isLast) {
+                            const local = Math.min(1, Math.max(0, (y - seg.startY) / (seg.endY - seg.startY)));
+                            return seg.startFrac + local * (seg.endFrac - seg.startFrac);
+                        }
+                    }
+                    return 0;
+                };
+
+                const fracToScrollY = (frac) => {
+                    if (!segments.length) return 0;
+                    const f = Math.min(1, Math.max(0, frac));
+                    for (let i = 0; i < segments.length; i++) {
+                        const seg = segments[i];
+                        const isLast = i === segments.length - 1;
+                        if (f < seg.endFrac || isLast) {
+                            const span = Math.max(0.0001, seg.endFrac - seg.startFrac);
+                            const local = Math.min(1, Math.max(0, (f - seg.startFrac) / span));
+                            return seg.startY + local * (seg.endY - seg.startY);
+                        }
+                    }
+                    return 0;
+                };
+
+                const segmentAtFrac = (frac) => {
+                    const f = Math.min(1, Math.max(0, frac));
+                    for (let i = 0; i < segments.length; i++) {
+                        if (f < segments[i].endFrac - 0.0005 || i === segments.length - 1) return segments[i];
+                    }
+                    return segments[0];
+                };
+
+                const updateTooltip = (frac) => {
+                    if (!tooltipEl) return;
+                    const seg = segmentAtFrac(frac);
+                    const clampedPos = Math.min(88, Math.max(12, frac * 100));
+                    tooltipEl.style.left = `${clampedPos}%`;
+                    tooltipEl.textContent = `${formatSMPTE(frac)} • ${seg ? seg.label : ''}`;
+                };
+
+                const syncUI = (overrideFrac = null) => {
+                    const frac = overrideFrac !== null ? overrideFrac : scrollYToFrac(window.scrollY);
+                    const pct = Math.min(100, Math.max(0, frac * 100));
+                    playhead.style.left = `${pct}%`;
+                    timecodeEl.textContent = formatSMPTE(frac);
+                    trackArea.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+                    const activeSeg = segmentAtFrac(frac);
+                    segments.forEach(seg => {
+                        seg.clip.classList.toggle('active', seg === activeSeg);
+                    });
+
+                    if (isScrubbing) {
+                        updateTooltip(frac);
+                    }
+                };
+
+                const getFracFromClientX = (clientX) => {
+                    const rect = trackArea.getBoundingClientRect();
+                    if (rect.width <= 0) return 0;
+                    return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+                };
+
+                trackArea.addEventListener('pointerdown', (e) => {
+                    isScrubbing = true;
+                    didDrag = false;
+                    dragStartX = e.clientX;
+                    pressedClip = e.target.closest('.nle-clip');
+                    dock.classList.add('scrubbing');
+                    if (statusLabel) statusLabel.textContent = 'SCRUBBING';
+                    if (trackArea.setPointerCapture) {
+                        try { trackArea.setPointerCapture(e.pointerId); } catch (_) {}
+                    }
+                    const frac = getFracFromClientX(e.clientX);
+                    updateTooltip(frac);
+                });
+
+                trackArea.addEventListener('pointermove', (e) => {
+                    const frac = getFracFromClientX(e.clientX);
+                    if (!isScrubbing) {
+                        updateTooltip(frac);
+                        return;
+                    }
+                    if (Math.abs(e.clientX - dragStartX) > 5) {
+                        didDrag = true;
+                    }
+                    if (didDrag) {
+                        const targetY = fracToScrollY(frac);
+                        window.scrollTo({ top: targetY, behavior: 'instant' });
+                        syncUI(frac);
+                    }
+                });
+
+                const endScrub = (e) => {
+                    if (!isScrubbing) return;
+                    const frac = getFracFromClientX(e.clientX);
+                    const clickedClip = pressedClip;
+                    pressedClip = null;
+                    isScrubbing = false;
+                    dock.classList.remove('scrubbing');
+                    if (statusLabel) statusLabel.textContent = '24 FPS • SEQ 01';
+
+                    if (!didDrag) {
+                        const seg = clickedClip
+                            ? segments.find(s => s.clip === clickedClip)
+                            : segmentAtFrac(frac);
+                        if (seg) {
+                            const targetY = clickedClip ? (seg.startY > 0 ? seg.startY + 2 : 0) : fracToScrollY(frac);
+                            window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        }
+                    } else {
+                        syncUI();
+                    }
+                };
+
+                trackArea.addEventListener('pointerup', endScrub);
+                trackArea.addEventListener('pointercancel', endScrub);
+
+                trackArea.addEventListener('keydown', (e) => {
+                    const step = 0.05;
+                    const current = scrollYToFrac(window.scrollY);
+                    if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        window.scrollTo({ top: fracToScrollY(current + step), behavior: 'smooth' });
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        window.scrollTo({ top: fracToScrollY(current - step), behavior: 'smooth' });
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+                    }
+                });
+
+                const setCollapsed = (collapsed) => {
+                    dock.classList.toggle('collapsed', collapsed);
+                    if (toggleBtn) {
+                        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+                        toggleBtn.setAttribute('aria-label', collapsed ? 'Expand timeline' : 'Collapse timeline');
+                        toggleBtn.innerHTML = collapsed
+                            ? '<i class="fas fa-film"></i>'
+                            : '<i class="fas fa-chevron-down"></i>';
+                    }
+                };
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', () => {
+                        setCollapsed(!dock.classList.contains('collapsed'));
+                    });
+                }
+
+                if (timecodeTrigger) {
+                    timecodeTrigger.addEventListener('click', () => {
+                        if (dock.classList.contains('collapsed')) {
+                            setCollapsed(false);
+                        }
+                    });
+                }
+
+                window.addEventListener('scroll', () => {
+                    if (isScrubbing) return;
+                    if (scrollRaf) return;
+                    scrollRaf = requestAnimationFrame(() => {
+                        scrollRaf = null;
+                        syncUI();
+                    });
+                }, { passive: true });
+
+                window.addEventListener('resize', () => {
+                    computeSegments();
+                    syncUI();
+                }, { passive: true });
+
+                window.addEventListener('load', () => {
+                    computeSegments();
+                    syncUI();
+                });
+
+                computeSegments();
+                syncUI();
+            });
+        </script>
     </body>
 </html>
