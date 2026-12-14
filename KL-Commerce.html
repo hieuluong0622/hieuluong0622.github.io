@@ -800,10 +800,8 @@
                             if (idx === activeIndex + 1 && vid.preload === 'none') {
                                 vid.preload = 'metadata';
                             }
-                            if (vid.readyState > 0) {
-                                vid.pause();
-                                vid.currentTime = 0;
-                            }
+                            if (!vid.paused) vid.pause();
+                            if (vid.readyState > 0) vid.currentTime = 0;
                         }
                     });
                 };
