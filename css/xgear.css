@@ -1,0 +1,250 @@
+.poster-card {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.holo-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(
+        circle 240px at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.35) 0%,
+        rgba(0, 220, 255, 0.12) 40%,
+        transparent 80%
+    );
+    mix-blend-mode: overlay;
+    transition: opacity 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .poster-card:hover .holo-glare {
+        opacity: 1;
+    }
+}
+
+/* Custom Filmstrip Scrollbar & Controls */
+.filmstrip-wrapper {
+    position: relative;
+}
+
+.poster-grid.filmstrip-mode {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.poster-grid.filmstrip-mode::-webkit-scrollbar {
+    height: 8px;
+}
+
+.poster-grid.filmstrip-mode::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+
+.poster-grid.filmstrip-mode::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+}
+
+.poster-grid.filmstrip-mode::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.poster-grid.filmstrip-mode .poster-card {
+    flex: 0 0 320px;
+    scroll-snap-align: center;
+    transform: none !important; /* Triệt tiêu hoàn toàn xung đột Parallax trong chế độ filmstrip */
+}
+
+.filmstrip-nav-btns {
+    display: none;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.filmstrip-nav-btns.active {
+    display: flex;
+}
+
+.film-nav-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle);
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.film-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #555555;
+}
+
+@media (max-width: 576px) {
+    .poster-grid.filmstrip-mode .poster-card {
+        flex: 0 0 78vw;
+    }
+    .poster-grid.filmstrip-mode .featured-mobile-poster {
+        grid-column: auto;
+        margin-bottom: 0;
+    }
+}
+
+. commercial-deck-container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #141414;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.commercial-deck-container .video-wrapper-16x9 {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    max-width: 100%;
+}
+
+.specs-bar {
+    background: #111111;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.specs-pills-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: monospace;
+    font-size: 0.72rem;
+}
+
+.spec-badge {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+    letter-spacing: 0.4px;
+}
+
+.spec-badge strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-toggle-notes {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn-toggle-notes:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-toggle-notes i {
+    transition: transform 0.25s ease;
+    font-size: 0.7rem;
+}
+
+.btn-toggle-notes.active i {
+    transform: rotate(180deg);
+}
+
+.notes-drawer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    opacity: 0;
+    background: #161616;
+    border-top: 1px solid transparent;
+}
+
+.notes-drawer.open {
+    max-height: 500px;
+    opacity: 1;
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.notes-drawer-content {
+    padding: 1.5rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+.note-item {
+    margin-bottom: 1.15rem;
+}
+
+.note-item:last-child {
+    margin-bottom: 0;
+}
+
+.note-item-title {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.note-item-title i {
+    font-size: 0.8rem;
+    color: #00dfd8;
+}
+
+@media (max-width: 576px) {
+    .specs-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.85rem 1rem;
+    }
+    .btn-toggle-notes {
+        width: 100%;
+        justify-content: center;
+    }
+    .notes-drawer-content {
+        padding: 1.15rem 1rem;
+        font-size: 0.82rem;
+    }
+}

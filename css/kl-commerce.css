@@ -1,0 +1,485 @@
+.view-mode-dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.mode-switch-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.mode-switch-btn.active, .mode-switch-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #555555;
+}
+
+.tiktok-feed-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.phone-mockup-frame {
+    position: relative;
+    width: 360px;
+    max-width: 92vw;
+    height: 640px;
+    background: #000000;
+    border-radius: 36px;
+    border: 10px solid #222222;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 18px;
+    background: #111111;
+    border-radius: 12px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.tiktok-viewport {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+}
+
+.tiktok-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.tiktok-item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.tiktok-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tiktok-overlay-ui {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.2rem 0.85rem 1.2rem 1rem;
+    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 65%, rgba(0,0,0,0.85) 100%);
+}
+
+.tiktok-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    pointer-events: auto;
+}
+
+.tiktok-sound-mute-btn {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+}
+
+.tiktok-main-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.tiktok-info-col {
+    color: #ffffff;
+    max-width: 78%;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.tiktok-creator-tag {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tiktok-verified-badge {
+    color: #20d5ec;
+    font-size: 0.75rem;
+}
+
+.tiktok-caption-text {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    margin-bottom: 0.45rem;
+    font-weight: 400;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tiktok-music-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.tiktok-actions-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    pointer-events: auto;
+    margin-bottom: 0.2rem;
+}
+
+.action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.action-icon-circle {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: transform 0.15s ease;
+}
+
+.action-item:active .action-icon-circle {
+    transform: scale(1.2);
+}
+
+.action-item.liked .action-icon-circle {
+    color: #fe2c55;
+}
+
+.action-count {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.music-disc-rotating {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #111111;
+    border: 2px solid #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spinDisc 4s linear infinite;
+    margin-top: 0.25rem;
+}
+
+.music-disc-core {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fe2c55;
+}
+
+@keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.feed-nav-arrows {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-left: 1.5rem;
+}
+
+.feed-arrow-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.feed-arrow-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.08);
+}
+
+.feed-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.feed-counter-badge {
+    font-family: monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+    letter-spacing: 0.5px;
+    user-select: none;
+}
+
+.tiktok-item {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tiktok-item.is-paused .music-disc-rotating {
+    animation-play-state: paused;
+}
+
+.tiktok-play-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.75);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    padding-left: 4px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 20;
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tiktok-item.is-paused .tiktok-play-indicator {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.tiktok-heart-burst {
+    position: absolute;
+    pointer-events: none;
+    z-index: 30;
+    color: #fe2c55;
+    font-size: 4.5rem;
+    filter: drop-shadow(0 6px 18px rgba(254, 44, 85, 0.55));
+    transform: translate(-50%, -50%) scale(0.2) rotate(var(--heart-rot, 0deg));
+    animation: heartBurstPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heartBurstPop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(var(--heart-rot, 0deg));
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-50%, -55%) scale(1.18) rotate(var(--heart-rot, 0deg));
+    }
+    45% {
+        opacity: 1;
+        transform: translate(-50%, -62%) scale(0.96) rotate(var(--heart-rot, 0deg));
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -125%) scale(1.28) rotate(var(--heart-rot, 0deg));
+    }
+}
+
+.tiktok-progress-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    display: flex;
+    align-items: flex-end;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 25;
+    touch-action: none;
+}
+
+.tiktok-progress-track {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: height 0.15s ease, background-color 0.15s ease;
+}
+
+.tiktok-progress-wrap:hover .tiktok-progress-track,
+.tiktok-progress-wrap.scrubbing .tiktok-progress-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.tiktok-progress-fill {
+    position: relative;
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    border-radius: 0 2px 2px 0;
+}
+
+.tiktok-progress-thumb {
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.65);
+    transition: transform 0.15s ease;
+}
+
+.tiktok-progress-wrap:hover .tiktok-progress-thumb,
+.tiktok-progress-wrap.scrubbing .tiktok-progress-thumb {
+    transform: translateY(-50%) scale(1);
+}
+
+.tiktok-scrub-time {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.tiktok-progress-wrap.scrubbing .tiktok-scrub-time {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tiktok-toast {
+    position: absolute;
+    top: 44px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: rgba(18, 18, 18, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 120;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.tiktok-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 768px) {
+    .feed-nav-arrows {
+        display: none;
+    }
+    .phone-mockup-frame {
+        width: 100%;
+        max-width: 350px;
+        height: 590px;
+    }
+}
+
+#grid-view-container {
+    display: none;
+}
+
+#grid-view-container.active {
+    display: block;
+}
+
+#tiktok-view-container.hidden {
+    display: none;
+}
