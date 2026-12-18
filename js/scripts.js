@@ -153,6 +153,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        if (fullMenu) {
+            fullMenu.addEventListener('click', (e) => {
+                if (!e.target.closest('a, button')) {
+                    playClickSound();
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && fullMenu.classList.contains('active')) {
+                    playClickSound();
+                    closeMenu();
+                }
+            });
+        }
+
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
                 playClickSound();
