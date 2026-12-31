@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c4146" />
+      <stop offset="55%" stop-color="#454b50" />
+      <stop offset="100%" stop-color="#2c3035" />
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="76%" cy="30%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="62%" cy="36%" r="32%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="spectrumBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="33%" stop-color="#38bdf8" />
+      <stop offset="66%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bgGrad)" />
+  <rect width="1920" height="1080" fill="url(#glowCyan)" />
+  <rect width="1920" height="1080" fill="url(#glowPurple)" />
+
+  <!-- Subtle technical grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1.5">
+    <line x1="0" y1="270" x2="1920" y2="270" />
+    <line x1="0" y1="540" x2="1920" y2="540" />
+    <line x1="960" y1="0" x2="960" y2="1080" />
+    <line x1="1440" y1="0" x2="1440" y2="1080" />
+  </g>
+
+  <!-- Upper-right 3D LUT Cube Emblem (matches portfolio-1..4 right-top visual composition) -->
+  <g transform="translate(1410, 315)">
+    <!-- Outer subtle studio ring -->
+    <circle cx="0" cy="0" r="230" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" stroke-dasharray="10 10" />
+    <circle cx="0" cy="0" r="185" fill="rgba(18,18,20,0.42)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" />
+
+    <!-- Isometric 3D LUT Cube -->
+    <g transform="translate(0, -14)">
+      <!-- Top face -->
+      <polygon points="0,-118 104,-58 0,2 -104,-58" fill="url(#cubeTop)" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" />
+      <!-- Left face -->
+      <polygon points="-104,-58 0,2 0,122 -104,62" fill="url(#cubeLeft)" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+      <!-- Right face -->
+      <polygon points="104,-58 0,2 0,122 104,62" fill="url(#cubeRight)" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+
+      <!-- 3D LUT internal lattice lines -->
+      <g stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.5">
+        <line x1="-52" y1="-88" x2="52" y2="-28" />
+        <line x1="52" y1="-88" x2="-52" y2="-28" />
+        <line x1="-52" y1="-28" x2="-52" y2="92" />
+        <line x1="-104" y1="2" x2="0" y2="62" />
+        <line x1="52" y1="-28" x2="52" y2="92" />
+        <line x1="104" y1="2" x2="0" y2="62" />
+      </g>
+    </g>
+
+    <!-- Spectrum strip + label beneath cube -->
+    <rect x="-112" y="138" width="224" height="7" rx="3.5" fill="url(#spectrumBar)" />
+    <text x="0" y="178" text-anchor="middle" fill="#ffffff" fill-opacity="0.88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" letter-spacing="6">3D .CUBE</text>
+  </g>
+</svg>

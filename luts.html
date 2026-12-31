@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+        <meta name="description" content="Curated LUT library of 115 color-management and film-emulation LUTs sorted for DaVinci Resolve, Adobe Premiere Pro, Log, and Rec.709 footage." />
+        <title>Curated LUT Library - Hieu Luong's Portfolio</title>
+
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+        <link href="css/custom.css" rel="stylesheet" />
+        <link href="css/luts.css" rel="stylesheet" />
+        <link rel="preload" href="components/nav.html" as="fetch" crossorigin>
+        <link rel="preload" href="data/luts.json" as="fetch" crossorigin>
+
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-264WD9ZF3J"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-264WD9ZF3J');
+        </script>
+
+        <script type="text/javascript">
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "youn3f2y8u");
+        </script>
+    </head>
+    <body id="page-top">
+        <div class="main-wrapper main-wrapper-project">
+
+            <div id="nav-placeholder"></div>
+
+            <header class="project-header text-center">
+                <div class="container px-4 px-lg-5">
+                    <span class="project-badge">
+                        Personal &amp; Freelance &bull;<br class="d-sm-none" /> Free Color Resource
+                    </span>
+                    <h1 class="project-title">Curated LUT Library</h1>
+                    <p class="project-description">
+                        A curated color-management library of <strong>115 LUTs</strong> organized by editing software (<strong>Premiere Pro</strong> &amp; <strong>DaVinci Resolve</strong>) and input footage (<strong>Log</strong>, <strong>Rec.709</strong>, and <strong>HDR / VFX</strong>). All 43 3D <code>.cube</code> LUTs use universal Adobe headers so they load cleanly in both NLEs.
+                    </p>
+
+                    <div class="lut-hero-stats" aria-label="LUT Library summary">
+                        <span class="lut-stat-pill"><strong>115</strong> TOTAL LUTs</span>
+                        <span class="lut-stat-pill stat-premiere"><strong>43</strong> PREMIERE + RESOLVE</span>
+                        <span class="lut-stat-pill stat-resolve"><strong>72</strong> RESOLVE ONLY</span>
+                        <span class="lut-stat-pill stat-log"><strong>56</strong> LOG</span>
+                        <span class="lut-stat-pill stat-rec709"><strong>22</strong> REC.709 / SDR</span>
+                        <span class="lut-stat-pill"><strong>37</strong> HDR / VFX / ACES</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container px-4 px-lg-5 py-5">
+
+                <!-- Quick-Download Starter Packs -->
+                <section class="mb-5" aria-labelledby="packs-heading">
+                    <div class="lut-section-head">
+                        <div>
+                            <h2 class="lut-section-title" id="packs-heading">Quick-Download Packs</h2>
+                            <p class="lut-section-sub">Download sorted ZIP bundles in one click, or click <em>Inspect</em> to filter the library below.</p>
+                        </div>
+                    </div>
+
+                    <div class="lut-packs-grid" id="lut-packs-grid">
+                        <div class="lut-loading-placeholder">Loading LUT packs...</div>
+                    </div>
+                </section>
+
+                <!-- Collapsible Studio Workflow & Install Guide -->
+                <section class="mb-5">
+                    <div class="lut-guide-card">
+                        <div class="lut-guide-bar">
+                            <div class="lut-guide-bar-left">
+                                <span class="lut-guide-icon"><i class="fas fa-sliders"></i></span>
+                                <div>
+                                    <div class="lut-guide-heading">Color Pipeline &amp; Install Guide</div>
+                                    <div class="lut-guide-meta">Premiere Pro Lumetri • DaVinci Resolve CST • Cineon Log Film Looks Note</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-toggle-guide" id="toggleGuideBtn" aria-expanded="false" aria-controls="guideDrawer">
+                                <span>How to Use</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+
+                        <div class="lut-guide-drawer" id="guideDrawer">
+                            <div class="lut-guide-content">
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="guide-col-title">
+                                            <i class="fas fa-film" style="color: #a78bfa;"></i> Adobe Premiere Pro
+                                        </div>
+                                        <p class="guide-col-text mb-0">
+                                            All <strong>43 Premiere-ready 3D <code>.cube</code></strong> LUTs use standard Adobe <code>DOMAIN_MIN</code>/<code>DOMAIN_MAX</code> headers. Load Camera Log &rarr; Rec.709 transforms under <strong>Lumetri &rarr; Basic Correction &rarr; Input LUT</strong>, and Film Looks under <strong>Creative &rarr; Look</strong>.
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="guide-col-title">
+                                            <i class="fas fa-palette" style="color: #38bdf8;"></i> DaVinci Resolve
+                                        </div>
+                                        <p class="guide-col-text mb-0">
+                                            All <strong>115 files</strong> (<code>.cube</code>, <code>.ilut</code>, <code>.olut</code>, <code>.dat</code>, <code>.xml</code>) work natively. For <strong>Kodak 2383</strong> &amp; <strong>Fujifilm 3513DI</strong>, use a 2-node pipeline: <strong>Node 1</strong> CST (<em>Camera Log &rarr; Rec.709 / Cineon Film Log</em>), then <strong>Node 2</strong> Film Look LUT.
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="guide-col-title">
+                                            <i class="fas fa-circle-info" style="color: #f59e0b;"></i> Log vs. Rec.709 Watch-outs
+                                        </div>
+                                        <p class="guide-col-text mb-0">
+                                            <strong>Film Looks</strong> named <code>Rec709 Kodak 2383</code> expect <strong>Cineon Log input</strong> (<code>Rec709</code> is the output display). All <strong>22 Rec.709-input LUTs</strong> here are technical transforms (HDR PQ/HLG, DCI-XYZ, VFX Linear), not creative look LUTs.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Browse & Filter Individual LUTs -->
+                <section aria-labelledby="browse-heading">
+                    <div class="lut-section-head">
+                        <div>
+                            <h2 class="lut-section-title" id="browse-heading">Browse &amp; Download Individual LUTs</h2>
+                            <p class="lut-section-sub">Filter by editing software, input footage color space, camera brand, or search directly.</p>
+                        </div>
+                    </div>
+
+                    <div class="lut-filter-console">
+                        <!-- Search + Category + Sort -->
+                        <div class="lut-search-row">
+                            <div class="lut-search-input-wrap">
+                                <i class="fas fa-magnifying-glass lut-search-icon" aria-hidden="true"></i>
+                                <input
+                                    type="search"
+                                    id="lut-search-input"
+                                    class="lut-search-input"
+                                    placeholder="Search by camera, LUT name, or color space (e.g. slog3, 2383, pocket 4k, hlg)..."
+                                    aria-label="Search LUTs"
+                                    autocomplete="off"
+                                />
+                            </div>
+
+                            <select id="lut-category-select" class="lut-select" aria-label="Filter by brand or category">
+                                <option value="all">All Brands &amp; Categories</option>
+                            </select>
+
+                            <select id="lut-sort-select" class="lut-select" aria-label="Sort LUTs">
+                                <option value="recommended">Sort: Featured Order</option>
+                                <option value="premiere-first">Sort: Premiere Pro First</option>
+                                <option value="name-asc">Sort: Name (A–Z)</option>
+                                <option value="size-asc">Sort: Smallest First</option>
+                            </select>
+
+                            <button type="button" id="lut-reset-btn" class="lut-reset-btn" title="Reset all filters">
+                                <i class="fas fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+
+                        <!-- Software & Footage Filter Pills -->
+                        <div class="lut-pill-groups">
+                            <div class="lut-pill-group" role="group" aria-label="Filter by editing software">
+                                <span class="lut-pill-label">SOFTWARE</span>
+                                <div class="lut-pills" id="filter-software-group">
+                                    <button type="button" class="lut-filter-pill active" data-software="all">All <span class="pill-count" data-count-sw="all">115</span></button>
+                                    <button type="button" class="lut-filter-pill" data-software="both">Premiere Pro &amp; Resolve <span class="pill-count" data-count-sw="both">43</span></button>
+                                    <button type="button" class="lut-filter-pill" data-software="resolve">DaVinci Resolve Only <span class="pill-count" data-count-sw="resolve">72</span></button>
+                                </div>
+                            </div>
+
+                            <div class="lut-pill-group" role="group" aria-label="Filter by input footage">
+                                <span class="lut-pill-label">INPUT FOOTAGE</span>
+                                <div class="lut-pills" id="filter-footage-group">
+                                    <button type="button" class="lut-filter-pill active" data-footage="all">All</button>
+                                    <button type="button" class="lut-filter-pill" data-footage="log">Log Footage <span class="pill-count" data-count-ft="log">56</span></button>
+                                    <button type="button" class="lut-filter-pill" data-footage="rec709">Rec.709 / SDR <span class="pill-count" data-count-ft="rec709">22</span></button>
+                                    <button type="button" class="lut-filter-pill" data-footage="other">HDR / Linear / ACES <span class="pill-count" data-count-ft="other">37</span></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lut-context-banner" id="lut-context-banner" hidden></div>
+                    </div>
+
+                    <div class="lut-results-meta">
+                        <span id="lut-results-count">Showing 115 of 115 LUTs</span>
+                        <span class="lut-results-hint"><i class="fas fa-circle-check me-1"></i>Direct self-hosted downloads</span>
+                    </div>
+
+                    <div class="lut-cards-grid" id="lut-cards-grid">
+                        <div class="lut-loading-placeholder">Loading LUT catalog...</div>
+                    </div>
+
+                    <div class="lut-empty-state" id="lut-empty-state" hidden>
+                        <i class="fas fa-filter-circle-xmark"></i>
+                        <h3>No matching LUTs found</h3>
+                        <p>Try clearing your search query or switching the software / footage filter.</p>
+                        <button type="button" class="lut-reset-btn" id="lut-empty-reset-btn">
+                            <i class="fas fa-rotate-left"></i> Reset Filters
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Source & Attribution -->
+                <div class="lut-attribution-bar mt-5">
+                    <i class="fas fa-code-branch me-2"></i>
+                    Curated &amp; organized from
+                    <a href="https://github.com/imnz730/LUTs" target="_blank" rel="noopener noreferrer">imnz730/LUTs</a>
+                    (reference color-management LUTs from Blackmagic Design, Sony, DJI, Panasonic, Canon, ARRI &amp; film print emulations). 3D <code>.cube</code> headers normalized to Adobe 1.0 spec for Premiere Pro &amp; Resolve compatibility.
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-5 pt-2">
+                    <a href="freelance.html" class="btn-view-more">
+                        <i class="fas fa-arrow-left me-2"></i> Personal &amp; Freelance
+                    </a>
+                    <a href="index.html#portfolio" class="btn-view-more">
+                        <i class="fas fa-th-large me-2"></i> All Projects
+                    </a>
+                </div>
+            </main>
+
+            <footer class="footer-dark text-center">
+                <div class="container px-4">
+                    <p class="mb-0">Hieu Luong &copy; 2026</p>
+                </div>
+            </footer>
+
+        </div>
+
+        <script src="js/scripts.js" defer></script>
+        <script src="js/luts-library.js" defer></script>
+    </body>
+</html>
